@@ -35,7 +35,7 @@ window.translations = {
             local: "LOCAL:",
             signature: "ASSINATURA:",
             originalDoc: "DOCUMENTO ORIGINAL",
-            typewriter: "Com uma paixão por tecnologia que vem da infância, Manrique investiu na sua formação acadêmica na área. Apesar de ainda não ter atuado profissionalmente na área, ele está focado em conseguir sua primeira oportunidade para colocar em prática seus conhecimentos. Sempre antenado com as inovações do mercado e do mundo dos jogos, ele demonstra um interesse genuíno e contínuo por tudo que envolve tecnologia.",
+            typewriter: "Com um interesse por tecnologia que vem da infância, Manrique investiu na sua formação acadêmica na área. Apesar de ainda não ter atuado profissionalmente na área, ele está focado em conseguir sua primeira oportunidade para colocar em prática seus conhecimentos. Sempre antenado com as inovações do mercado e do mundo dos jogos, ele demonstra um interesse por tudo que envolve tecnologia.",
             destroy: "DESTRUIR",
             nothingHere: "nunca teve nada aqui",
             viewDocument: "VER DOCUMENTO"
@@ -99,7 +99,7 @@ window.translations = {
             local: "LOCATION:",
             signature: "SIGNATURE:",
             originalDoc: "ORIGINAL DOCUMENT",
-            typewriter: "With a passion for technology since childhood, Manrique invested in an academic education in the field. Although he has not yet worked professionally in the area, he is focused on getting his first opportunity to put his knowledge into practice. Always up-to-date with market and gaming world innovations, he demonstrates a genuine and continuous interest in everything involving technology.",
+            typewriter: "With an interest in technology that began in childhood, Manrique invested in his academic education in the field. Although he has not yet worked professionally in the area, he is focused on securing his first opportunity to put his knowledge into practice. Always tuned in to market innovations and the world of games, he demonstrates a strong interest in everything related to technology.",
             destroy: "DESTROY",
             nothingHere: "there was never anything here",
             viewDocument: "VIEW DOCUMENT"

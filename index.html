@@ -1,361 +1,127 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="icon" type="image/png" href="./src/images/eu-pixel-removebg-preview.png">
-
-    <link rel="stylesheet" href="./src/css/teste.css">
-
-    <link rel="stylesheet" href="./src/css/reset.css">
-    <link rel="stylesheet" href="./src/css/style.css">
-    <link rel="stylesheet" href="./src/css/buttons.css">
-    <link rel="stylesheet" href="./src/css/container-part1.css">
-    <link rel="stylesheet" href="./src/css/container-part2.css">
-    <link rel="stylesheet" href="./src/css/container-part3.css">
-    <link rel="stylesheet" href="./src/css/container-part4.css">
-    <link rel="stylesheet" href="./src/css/contact.css">
-    <link rel="stylesheet" href="./src/css/loading.css">
-    <link rel="stylesheet" href="./src/css/responsive.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Currículo Manrique</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500;1,700&display=swap"
-        rel="stylesheet">
+    <meta name="description" content="Currículo interativo de Manrique Kraus, engenheiro mecatrônico e mestrando em Nanociências e Biociências, em formato de jogo de plataforma. Há também um currículo rápido em texto.">
+    <meta name="theme-color" content="#6a45a8" media="(hover: none) and (pointer: coarse)">
+    <meta name="theme-color" content="#221c26">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Currículo Manrique">
+    <meta property="og:description" content="Um currículo que se joga: caminhe pela noite de Guarapuava e entre em cada lugar.">
+    <meta property="og:image" content="https://manrique-kraus.github.io/curriculo-site/assets/img/capa.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/icone-32.png">
+    <link rel="apple-touch-icon" href="./assets/img/icone-180.png">
+    <link rel="preload" href="./assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./css/console.css">
+    <link rel="stylesheet" href="./css/paineis.css">
+    <link rel="stylesheet" href="./css/curriculo.css">
+    <link rel="modulepreload" href="./js/dados/curriculo.js">
+    <link rel="modulepreload" href="./js/dados/textos.js">
+    <link rel="modulepreload" href="./js/nucleo/audio.js">
+    <link rel="modulepreload" href="./js/nucleo/dom.js">
+    <link rel="modulepreload" href="./js/nucleo/entrada.js">
+    <link rel="modulepreload" href="./js/nucleo/estado.js">
+    <link rel="modulepreload" href="./js/nucleo/idioma.js">
+    <link rel="modulepreload" href="./js/jogo/cenario.js">
+    <link rel="modulepreload" href="./js/jogo/jogador.js">
+    <link rel="modulepreload" href="./js/jogo/jogo.js">
+    <link rel="modulepreload" href="./js/jogo/mundo.js">
+    <link rel="modulepreload" href="./js/jogo/sprites.js">
+    <link rel="modulepreload" href="./js/ui/chiado.js">
+    <link rel="modulepreload" href="./js/ui/curriculo-rapido.js">
+    <link rel="modulepreload" href="./js/ui/fragmentadora.js">
+    <link rel="modulepreload" href="./js/ui/icones.js">
+    <link rel="modulepreload" href="./js/ui/janela.js">
+    <link rel="modulepreload" href="./js/ui/paineis.js">
+    <link rel="modulepreload" href="./js/ui/sair.js">
+    <script type="module" src="./js/principal.js"></script>
 </head>
 
-<body>
-    <section class="screen crt-effect">
-        <div class="stars-container" id="stars-container"></div>
-        <div class="inputs" id="main-inputs">
-            <div class="container-flex">
-                <label class="rocker rocker-small" id="toggle-sound">
-                    <input type="checkbox" checked>
-                    <span class="switch-left">ON</span>
-                    <span class="switch-right">OFF</span>
-                </label>
-                <img src="./src/images/sound.png" alt="Imagem de Som" class="input-image">
-            </div>
-            <div class="container-flex">
-                <label class="rocker rocker-small" id="toggle-language">
-                    <input type="checkbox" checked>
-                    <span class="switch-left">BR</span>
-                    <span class="switch-right">EN</span>
-                </label>
-                <img src="./src/images/globo.png" alt="Imagem de Globo Terrestre" class="input-image">
-            </div>
-        </div>
-        <header class="top-bar" id="main-header">
-            <nav>
-                <a href="#main-inputs" class="nav-link" data-section="home">Início</a>
-                <a href="#container-part2" class="nav-link" data-section="sobre">Sobre</a>
-                <a href="#container-part3" class="nav-link" data-section="experiência">Experiência</a>
-                <a href="#container-part4" class="nav-link" data-section="contato">Contato</a>
-            </nav>
-        </header>
-        <img class="moon" src="./src/images/moon.png" alt="">
-        <main class="main-menu" id="home-section">
-            <div class="static-overlay"></div>
-            <div class="scanlines-overlay"></div>
-            <h1 class="pixel-title">Currículo Manrique</h1>
-            <button class="btn pixel-btn" id="btn-start">Iniciar</button>
-            <button class="btn pixel-btn" id="btn-exit">Sair</button>
-        </main>
-        <div id="container-part1" class="container-part1">
-            <div class="infos">
-                <div class="infos-self">
-                    <div class="name">
-                        <img src="./src/images/eu-pixel-removebg-preview.png" alt="">
-                        <h1>Manrique Kraus</h1>
-                    </div>
-                    <div class="container-about">
-                        <div class="questions">
-                            <div class="question">
-                                <img src="./src/images/love-always-wins.png" alt="">
-                                <h2>Idade:</h2>
-                            </div>
-                            <div class="question">
-                                <img src="./src/images/pixel-art-book2.png" alt="">
-                                <h2>Formação:</h2>
-                            </div>
-                            <div class="question">
-                                <img src="./src/images/chat-balloon.png" alt="">
-                                <h2>Inglês:</h2>
-                            </div>
-                            <div class="question">
-                                <img src="./src/images/computer-pixelpng.png" alt="">
-                                <h2>Skills:</h2>
-                            </div>
-                        </div>
-                        <div class="responses">
-                            <div class="response">
-                                <h2>25 Anos</h2>
-                            </div>
-                            <div class="response mobile">
-                                <h2>Engenharia Mecatrônica</h2>
-                            </div>
-                            <div class="response">
-                                <h2>Colocar</h2>
-                            </div>
-                            <div class="response">
-                                <h2> Bla Bla Bla Bla</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="container-about-mobile">
-                        <div class="questions">
-                            <div class="question">
-                                <img src="./src/images/love-always-wins.png" alt="">
-                                <h2>Idade:</h2>
-                                <div class="response">
-                                    <h2>24 Anos</h2>
-                                </div>
-                            </div>
-                            <div class="question book">
-                                <img src="./src/images/pixel-art-book2.png" alt="">
-                                <h2>Formação:</h2>
-                                <div class="response mobile">
-                                    <h2>Eng. Mecatrônica</h2>
-                                </div>
-                            </div>
-                            <div class="question">
-                                <img src="./src/images/chat-balloon.png" alt="">
-                                <h2>Inglês:</h2>
-                                <div class="response">
-                                    <h2>Intermediário</h2>
-                                </div>
-                            </div>
-                            <div class="question pc">
-                                <img src="./src/images/computer-pixelpng.png" alt="">
-                                <h2>Skills:</h2>
-                                <div class="response mobile">
-                                    <h2>Criatividade e adaptabilidade</h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-down-indicator">
-                <img src="./src/images/arrow.png" alt="">
-            </div>
-        </div>
-        <div id="container-part2" class="container-part2">
-            <h1 class="title">SOBRE</h1>
-            <div class="confidential-folder" id="folder">
-                <h1>INFORMAÇÃO CONFIDENCIAL</h1>
-                <div class="stamp top-secret">SECRETO</div>
-                <div class="stamp eyes-only">DESTRUA APÓS A LEITURA</div>
-                <div class="stamp photocopy">APENAS VOCÊ PODE LER</div>
-                <div class="document-box">
-                    <span class="label">HORA:</span>
-                    <span class="label">LOCAL:</span>
-                    <br>
-                    <span class="label">ASSINATURA:</span>
-                </div>
-                <div class="original-docs">
-                    <h2>DOCUMENTO ORIGINAL</h2>
-                    <table>
-                        <tr>
-                            <th>------</th>
-                            <th>------</th>
-                            <th>------</th>
-                        </tr>
-                        <tr>
-                            <td colspan="3">&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td colspan="3">&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td colspan="3">&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td colspan="3">&nbsp;</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <div class="open-folder hidden" id="document">
-                <div class="folder-background"></div>
-                <div class="document-inside">
-                    <div class="document-report">
-                        <div class="left-column">
-                            <div class="box info">
-                                <p>CPF: 10<span class="censored">███</span>22<span class="censored">███</span></p>
-                                <p>RG: 13<span class="censored">██</span>414<span class="censored">███</span></p>
-                            </div>
-                            <div class="box text-box">
-                                <p>
-                                    <span class="typewriter-text">Com um interesse por tecnologia que vem da infância,
-                                        Manrique investiu na sua formação acadêmica na área. Apesar de ainda não ter
-                                        atuado profissionalmente na área, ele está focado em conseguir sua primeira
-                                        oportunidade para colocar em prática seus conhecimentos. Sempre antenado com as
-                                        inovações do mercado e do mundo dos jogos, ele demonstra um interesse por tudo que envolve tecnologia. </span>
-                                </p>
-                            </div>
-                            <button class="destroy-button" id="destroy-button">
-                                <span>DESTRUIR</span>
-                            </button>
-                        </div>
-                        <div class="right-images">
-                            <div class="photo-container">
-                                <img src="./src/images/eu-hd-pb.jpg" alt="Foto" class="photo">
-                                <img src="./src/images/clips.png" alt="Clips" class="clip">
-                            </div>
-                            <img src="./src/images/finger.png" alt="Impressão Digital" class="fingerprint">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <button class="continue-application" id="toggleDoc">
-                <div>
-                    <div class="pencil"></div>
-                    <div class="folder">
-                        <div class="top">
-                            <svg viewBox="0 0 24 27">
-                                <path
-                                    d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z">
-                                </path>
-                            </svg>
-                        </div>
-                        <div class="paper"></div>
-                    </div>
-                </div>
-                VER DOCUMENTO
-            </button>
-        </div>
-        <div id="container-part3" class="container-part3">
-            <h1 class="title">EXPERIÊNCIA</h1>
-            <div class="experience">
-                <div class="job">
-                    <div class="job-header"></div>
-                    <div class="job-line one"></div>
-                    <div class="job-line two"></div>
-                    <h2>Setran - Secretaria de Trânsito e Transporte de Guarapuava </h2>
-                    <p><strong>Ano</strong>: 2022 (160 horas)</p>
-                    <p><strong>Cargo</strong>: Estagiário</p>
-                    <p><strong>Funções Exercidas</strong>: Análise de dados de acidentes no Power BI, projeto de um site
-                        para arquivar os acidentes na cidade, aprendizado do funcionamento de semáforos, código para
-                        converter a localização de latitude/longitude para endereço (python) e acompanhamento da
-                        instalação de lombadas eletrônicas.</p>
-                </div>
-                <div class="job">
-                    <h2>Surg - Companhia de Serviços de Urbanização de Guarapuava</h2>
-                    <p><strong>Ano</strong>: 2023 - 2025</p>
-                    <p><strong>Cargo</strong>: Estagiário</p>
-                    <p><strong>Funções Exercidas</strong>: Criação e gerenciamento de planilhas de serviços, elaboração
-                        de desenhos de placas em software especializado e operação de máquina de corte de películas para
-                        produção de placas.</p>
-                </div>
-            </div>
-        </div>
-        <div id="container-part4" class="container-part4">
-            <div class="contact-credits">
-                <div class="contact">
-                    <div class="lanyard-image-container">
-                        <img src="./src/images/cord-new-.png" alt="Cordão do crachá" class="lanyard-image">
-                    </div>
-                    <div class="badge-card-container">
-                        <div class="badge-card-front">
-                            <div class="contact-header">
-                                <h2>Entrar em Contato</h2>
-                            </div>
-                            <div class="profile-container">
-                                <img src="./src/images/eu-hd.jpg" alt="Foto de Perfil" class="profile-pic">
-                            </div>
-                            <ul class="wrapper">
-                                <li class="icon whatsapp">
-                                    <a href="https://wa.me/5542991433312" target="_blank" rel="noopener"
-                                        aria-label="WhatsApp">
-                                        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
-                                        <span class="tooltip">WhatsApp</span>
-                                    </a>
-                                </li>
-                                <li class="icon gmail web">
-                                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=krausmanrique@gmail.com"
-                                        target="_blank" rel="noopener" aria-label="Gmail">
-                                        <img src="https://cdn.simpleicons.org/gmail/D44638" alt="Gmail">
-                                        <span class="tooltip">Gmail</span>
-                                    </a>
-                                </li>
-                                <li class="icon gmail mobile">
-                                    <a href="mailto:krausmanrique@gmail.com" target="_blank" rel="noopener"
-                                        aria-label="Gmail">
-                                        <img src="https://cdn.simpleicons.org/gmail/D44638" alt="Gmail">
-                                        <span class="tooltip">Gmail</span>
-                                    </a>
-                                </li>
-                                <li class="icon instagram">
-                                    <a href="https://www.instagram.com/manriquekraus/" target="_blank" rel="noopener"
-                                        aria-label="Instagram">
-                                        <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
-                                        <span class="tooltip">Instagram</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="credits">
-                    <div class="credits-inner">
-                        <div class="credits-text">
-                            <h2>Créditos</h2>
-                            <h3>Desenvolvimento</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Gerenciamento</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Controle de Qualidade</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Design</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Agradecimentos Especiais</h3>
-                            <p>Manrique Kraus</p>
-                        </div>
+<body data-modo="titulo">
+    <a class="pular-para" href="#curriculo" data-t="pular">Ir direto ao currículo em texto</a>
 
-                        <div class="credits-text">
-                            <h2>Créditos</h2>
-                            <h3>Desenvolvimento</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Gerenciamento</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Controle de Qualidade</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Design</h3>
-                            <p>Manrique Kraus</p>
-                            <h3>Agradecimentos Especiais</h3>
-                            <p>Manrique Kraus</p>
-                        </div>
-                    </div>
-                </div>
+    <!-- Contorno abaulado do vidro da TV, usado por css/console.css -->
+    <svg class="so-leitor" aria-hidden="true" width="0" height="0"><clipPath id="tubo" clipPathUnits="objectBoundingBox"><path d="M.05 .034Q.5 -.008 .95 .034Q.981 .038 .984 .08Q1.008 .5 .984 .92Q.981 .962 .95 .966Q.5 1.008 .05 .966Q.019 .962 .016 .92Q-.008 .5 .016 .08Q.019 .038 .05 .034Z"/></clipPath></svg>
+
+    <main class="tv">
+        <div class="moldura" aria-hidden="true"></div>
+        <div class="tela" id="tela" tabindex="-1">
+            <canvas id="jogo" role="img" data-t-rotulo="descricaoTela"></canvas>
+
+            <div class="titulo">
+                <h1 data-t="titulo">Currículo Manrique</h1>
+                <button class="botao" id="iniciar" type="button" data-t="iniciar">Iniciar</button>
+                <button class="botao" type="button" data-curriculo data-t="rapido">Currículo rápido</button>
+                <!-- Brincadeira: foge do ponteiro e não faz nada. Fica fora do teclado e dos leitores de tela. -->
+                <button class="botao" id="sair" type="button" tabindex="-1" aria-hidden="true" data-t="sair">Sair</button>
+            </div>
+
+            <div class="hud">
+                <button class="botao" type="button" data-curriculo data-t="rapido">Currículo rápido</button>
+                <p id="contador" role="img"><i aria-hidden="true"></i><span id="contador-numero">0/12</span></p>
+            </div>
+
+            <button class="botao" id="interagir" type="button" hidden></button>
+            <p id="aviso" role="status"></p>
+            <div class="carregando" id="carregando" role="status" hidden>
+                <div class="barra"><i></i><span data-t="carregando">Carregando...</span></div>
+            </div>
+            <canvas class="chiado inicial" id="chiado" aria-hidden="true"></canvas>
+            <div class="ligando" aria-hidden="true"><i></i></div>
+            <div class="vidro" aria-hidden="true"></div>
+            <noscript>
+                <p class="sem-js">Este currículo é um jogo e precisa de JavaScript. Contato: <a href="mailto:krausmanrique@gmail.com">krausmanrique@gmail.com</a>, <a href="https://www.linkedin.com/in/manrique-kraus-310984236">LinkedIn</a>.</p>
+            </noscript>
+        </div>
+
+        <div class="gabinete">
+            <div class="seletores" aria-hidden="true"><i></i><i></i></div>
+            <ul class="dica">
+                <li><kbd>&larr; &rarr;</kbd> <span data-t="dicaAndar">andam</span></li>
+                <li><kbd>&uarr;</kbd> <span data-t="dicaPular">pula</span></li>
+                <li><kbd data-t="teclaEspaco">espaço</kbd> <span data-t="dicaEntrar">interage</span></li>
+            </ul>
+            <div class="ajuste ajuste-som">
+                <label class="chave">
+                    <input type="checkbox" role="switch" id="som" data-t-rotulo="som" checked>
+                    <span aria-hidden="true">ON</span><span aria-hidden="true">OFF</span>
+                </label>
+                <span class="desenho" data-icone="som"></span>
+                <span class="desenho" data-icone="mudo"></span>
+            </div>
+            <div class="ajuste ajuste-idioma">
+                <label class="chave">
+                    <input type="checkbox" role="switch" id="idioma" data-t-rotulo="idioma" checked>
+                    <span aria-hidden="true">BR</span><span aria-hidden="true">EN</span>
+                </label>
+                <span class="desenho" data-icone="idioma"></span>
+            </div>
+            <div class="alto-falante" aria-hidden="true"></div>
+        </div>
+
+        <div class="controles" id="controles">
+            <div class="direcional">
+                <button type="button" class="cima" data-tecla="cima" data-t-rotulo="botaoPular"><i class="seta"></i></button>
+                <button type="button" class="esq" data-tecla="esquerda" data-t-rotulo="esquerda"><i class="seta"></i></button>
+                <button type="button" class="dir" data-tecla="direita" data-t-rotulo="direita"><i class="seta"></i></button>
+                <button type="button" class="baixo" data-tecla="baixo" data-t-rotulo="descer"><i class="seta"></i></button>
+            </div>
+            <div class="acoes-toque">
+                <button type="button" id="acao"><b aria-hidden="true">B</b><span data-t="botaoAcao">Entrar</span></button>
+                <button type="button" id="pulo" data-tecla="pular"><b aria-hidden="true">A</b><span data-t="botaoPular">Pular</span></button>
             </div>
         </div>
-        <div class="styled-wrapper">
-            <button class="button">
-                <div class="button-box">
-                    <span class="button-elem">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M5 16L12 9L19 16" stroke="#fff" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                    </span>
-                </div>
-            </button>
-        </div>
-    </section>
-    <script src="./src/js/language.js"></script>
-    <script src="./src/js/script.js"></script>
+    </main>
+
+    <dialog id="janela" class="janela" tabindex="-1">
+        <button class="fechar" id="janela-fechar" type="button" data-t-rotulo="fechar"><i></i></button>
+        <div id="janela-corpo"></div>
+    </dialog>
+    <dialog id="curriculo" class="curriculo" tabindex="-1"></dialog>
 </body>
 
 </html>

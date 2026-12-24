@@ -1,0 +1,409 @@
+/* Base, TV, tela inicial, HUD e controles de toque. */
+@font-face { font-family: "Press Start 2P"; src: url("../assets/fonts/press-start-2p.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ubuntu"; src: url("../assets/fonts/ubuntu-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ubuntu"; src: url("../assets/fonts/ubuntu-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --preto: #05060f;
+  --marinho: #03045e;
+  --azul: #023e8a;
+  --medio: #0078b1;
+  --ciano: #00b4d8;
+  --gelo: #90e0ef;
+  --amarelo: #f2c14e;
+  --vermelho: #b3261e;
+  --tinta: #1d2333;
+  --papel: #f1ead9;
+  --pasta: #c69c6d;
+  --plastico: #7f838c;
+  --plastico-escuro: #4d515a;
+  --gameboy: #6a45a8;
+  --pixel: "Press Start 2P", monospace;
+  --texto: "Ubuntu", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  /* parede da sala e o móvel em que a TV fica */
+  background: linear-gradient(#5d3a24, #2b190f) 0 100% / 100% 30px no-repeat, radial-gradient(ellipse at 50% 35%, #40333f, #1a151d 78%) #221c26;
+  color: var(--gelo);
+  /* a setinha da primeira versão do site */
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16"><path fill="%23F5EAEA" stroke="%23000" stroke-width=".6" d="M.5.5l5 14 3-7 7-3z"/></svg>') 0 0, auto;
+  font: 400 1rem/1.5 var(--texto);
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+#tela:focus-visible, dialog:focus-visible { outline: none; }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular-para { position: fixed; z-index: 10; top: 0; left: 50%; transform: translate(-50%, -110%); padding: .75rem 1rem; background: var(--preto); color: var(--amarelo); }
+.pular-para:focus { transform: translate(-50%, 0); }
+
+/* ---------- Botão de pixel: herdeiro do contorno ciano original ---------- */
+.botao {
+  display: inline-block;
+  min-height: 44px;
+  padding: .8rem 1.1rem;
+  border: 0;
+  background: var(--azul);
+  color: #fff;
+  font: 400 .75rem/1.4 var(--pixel);
+  text-decoration: none;
+  /* cantos recortados em degrau de pixel */
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  box-shadow: inset 0 -4px 0 #0003;
+}
+.botao:hover { background: var(--medio); }
+.botao:active { box-shadow: inset 0 4px 0 #0004; }
+/* O recorte esconderia o contorno externo: aqui o foco fica por dentro. */
+.botao:focus-visible { outline: 3px solid var(--amarelo); outline-offset: -5px; }
+.botao.discreto { background: #1c2647; }
+.botao.discreto:hover { background: #2b3866; }
+.botao.perigo { background: var(--vermelho); }
+.botao.perigo:hover { background: #8f1d17; }
+
+/* ---------- TV de tubo (computador) ---------- */
+.tv {
+  position: relative;
+  /* Proporção de TV antiga: em monitor largo ela não estica, fica no meio da sala. */
+  width: min(100%, 178dvh);
+  height: 100vh;
+  height: 100dvh;
+  margin-inline: auto;
+  display: grid;
+  grid-template: "tela gabinete" minmax(0, 1fr) / minmax(0, 1fr) 168px;
+  gap: 14px;
+  padding: 74px 40px 52px;
+}
+/* Caixa de madeira, com o tampo claro e o canto arredondado */
+.tv::before {
+  content: ""; position: absolute; z-index: -1; inset: 52px 16px 28px; border-radius: 34px 34px 22px 22px / 30px 30px 20px 20px;
+  background:
+    linear-gradient(90deg, #0006, #0000 5% 95%, #0006),
+    repeating-linear-gradient(178.8deg, #0000 0 7px, #0000001f 7px 9px, #0000 9px 17px, #ffffff0f 17px 18px),
+    linear-gradient(#a56a40, #7a4727 12%, #683a20 70%, #45260f);
+  box-shadow: inset 0 4px 0 #d09a6a, inset 0 -10px 0 #2d180b, inset 0 0 0 2px #2d180b, 0 18px 26px #000a;
+}
+/* Antena e pés */
+.tv::after {
+  content: ""; position: absolute; z-index: -2; inset: 0;
+  background:
+    linear-gradient(#120e0c, #2a211c) 14% 100% / 74px 30px no-repeat,
+    linear-gradient(#120e0c, #2a211c) 86% 100% / 74px 30px no-repeat,
+    url("../assets/img/antena.svg") 50% 0 / auto 58px no-repeat;
+}
+/* Moldura funda de plástico: cada lado pega a luz de um jeito e o tubo parece afundado */
+.moldura {
+  grid-area: tela; border: 30px solid; border-color: #0d0c0f #1d1b20 #39363f #17151a; border-radius: 34px; background: #060507;
+  box-shadow: 0 0 0 3px #17100b, 0 0 0 6px #c9a26b, 0 0 0 8px #2d180b, inset 0 0 18px 8px #000;
+}
+.tela {
+  grid-area: tela;
+  position: relative;
+  margin: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+  clip-path: url(#tubo); /* bordas abauladas do vidro: ver o <svg> em index.html */
+  container-type: size;
+}
+#jogo { position: absolute; top: 0; left: 0; image-rendering: pixelated; touch-action: none; }
+/* Vidro curvo: reflexo da janela da sala, linhas de varredura e cantos escuros */
+.vidro {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 30% at 20% 6%, #ffffff1c, #ffffff0a 45%, #0000 100%),
+    radial-gradient(ellipse 60% 9% at 62% 99%, #9fdcff1f, #0000 80%),
+    repeating-linear-gradient(#0000 0 2px, #00000029 2px 4px),
+    radial-gradient(ellipse 71% 71%, #0000 66%, #00000070 88%, #000000d0);
+}
+
+/* Painel da TV: seletores, dica, chaves e alto-falante */
+.gabinete {
+  grid-area: gabinete; display: flex; flex-direction: column; align-items: center; gap: 1rem; min-height: 0; overflow: hidden;
+  padding: 1rem .6rem; border-radius: 14px; color: #f1e6d2;
+  background: linear-gradient(90deg, #2b2624, #1d1918 60%, #26211f); box-shadow: inset 0 0 0 2px #0c0908, 0 0 0 3px #17100b, 0 0 0 6px #c9a26b, 0 0 0 8px #2d180b;
+}
+.seletores { display: flex; gap: .7rem; }
+.seletores i {
+  width: 66px; height: 66px; border-radius: 50%;
+  background:
+    linear-gradient(#fff7e2, #fff7e2) 50% 14px / 4px 16px no-repeat,
+    radial-gradient(circle at 50% 50%, #0000 0 24px, #1d1918 25px 27px, #0000 28px),
+    radial-gradient(circle at 38% 30%, #8d857d, #3d3835 26px) 50% 50% / 48px 48px no-repeat content-box,
+    repeating-conic-gradient(#d9c9a4 0 4deg, #0000 4deg 30deg);
+  transform: rotate(38deg);
+}
+.seletores i + i { transform: rotate(-64deg); }
+.dica { display: grid; gap: .5rem; font-size: .95rem; }
+.dica li:not(:last-child) kbd { font-size: 1.15rem; line-height: .95; }
+.dica li { display: flex; align-items: center; gap: .5rem; }
+.dica kbd { min-width: 4.3rem; padding: .3rem .4rem; border-radius: 4px; background: #f1e6d2; color: #1b1a1d; font: 700 .85rem/1.2 var(--texto); text-align: center; box-shadow: 0 3px 0 #8d8069; }
+.alto-falante { flex: 1; align-self: stretch; min-height: 0; margin: 0 .3rem; border-radius: 6px; background: radial-gradient(circle, #050404 0 2px, #0000 2.6px) 0 0 / 8px 8px, #3a3330; box-shadow: inset 0 0 0 2px #0c0908; }
+
+/* Interruptores e ícones da primeira versão do site, com foco e leitura por leitores de tela. */
+.ajuste { display: flex; align-items: center; gap: .6rem; }
+.desenho { display: block; padding: 3px; background: #fff; color: #000; }
+.desenho .icone { display: block; width: 24px; height: 24px; }
+.ajuste:has(:checked) [data-icone="mudo"], .ajuste:has(input:not(:checked)) [data-icone="som"] { display: none; }
+.chave { position: relative; display: block; flex: none; width: 7em; height: 4em; overflow: hidden; border-bottom: .5em solid #eee; font: 700 10px/1 var(--texto); }
+.chave::before { content: ""; position: absolute; inset: .5em 0 0; background: #999; border: .5em solid #eee; border-bottom: 0; }
+.chave input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chave span { position: absolute; display: flex; align-items: center; justify-content: center; width: 2.75em; height: 2.4em; bottom: .4em; background: #ddd; color: #666; transition: .2s; user-select: none; -webkit-user-select: none; }
+.chave span::before { content: ""; position: absolute; bottom: -.45em; width: .4em; height: 2.45em; background: #ccc; }
+/* lado levantado: inclinado e cinza; lado apertado: reto e colorido */
+.chave span:first-of-type { left: .85em; transform: rotate(15deg) skewX(15deg); }
+.chave span:first-of-type::before { left: -.4em; transform: skewY(-65deg); }
+.chave span:last-child { right: .8em; transform: rotate(-15deg) skewX(-15deg); }
+.chave span:last-child::before { right: -.375em; transform: skewY(65deg); }
+.chave input:checked ~ span:first-of-type { left: .5em; }
+.chave input:not(:checked) ~ span:last-child { right: .5em; }
+.chave input:checked ~ span:first-of-type, .chave input:not(:checked) ~ span:last-child { bottom: 0; width: 3em; height: 2.5em; color: #fff; transform: none; }
+.chave input:checked ~ span:first-of-type { background: #147d03; }
+.chave input:not(:checked) ~ span:last-child { background: #b04a4a; }
+.chave input:checked ~ span:first-of-type::before, .chave input:not(:checked) ~ span:last-child::before { background: none; }
+.chave:has(:focus-visible) { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+
+/* ---------- Tela inicial: a da primeira versão do site ---------- */
+.titulo {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.55rem, 3.4cqh, 1.7rem);
+  padding: 17cqh 1rem 0;
+  pointer-events: none;
+}
+.titulo h1 {
+  max-width: 100%; margin-bottom: clamp(.2rem, 4cqh, 2.2rem);
+  font: 400 clamp(1.3rem, 4.7cqw, 4.2rem)/1.35 var(--pixel);
+  color: var(--ciano); text-align: center; text-shadow: .08em 0 #000, -.08em 0 #000, 0 .08em #000, 0 -.08em #000, .14em .14em 0 var(--azul);
+  animation: da-esquerda 1.2s 1.5s cubic-bezier(.68, -.55, .27, 1.55) backwards, tremer .4s 2.7s;
+}
+/* Contorno ciano original, agora com os cantos em degrau de pixel */
+.titulo > .botao {
+  position: relative; isolation: isolate; pointer-events: auto; padding: .85em 2em; background: var(--ciano); color: var(--ciano); box-shadow: none;
+  font-size: clamp(.75rem, 2.1cqw, 1.5rem);
+  animation: da-direita 1.2s 1.6s cubic-bezier(.68, -.55, .27, 1.55) backwards, tremer .4s 2.8s;
+}
+.titulo > .botao::before { content: ""; position: absolute; z-index: -1; inset: 3px; background: #000; clip-path: inherit; }
+.titulo > .botao:is(:hover, .escolhida) { background: var(--gelo); color: #fff; outline: none; }
+.titulo > .botao:is(:hover, .escolhida)::before { background: var(--azul); }
+.titulo > .escolhida::after { content: ""; position: absolute; left: .7em; top: 50%; width: .6em; height: .9em; margin-top: -.45em; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.titulo.vista > * { animation: none; }
+@container (max-height: 420px) { .titulo { gap: .5rem; padding-top: 25cqh; } .titulo h1 { margin: 0; } }
+/* Tela muito baixa: nome em uma linha e botões lado a lado, abaixo da lua. */
+@container (max-height: 350px) {
+  .titulo { flex-flow: row wrap; align-content: center; gap: .6rem; padding-top: 26cqh; }
+  .titulo h1 { flex: 0 0 100%; margin: 0; font-size: min(4.7cqw, 11cqh); }
+}
+@keyframes da-esquerda { from { opacity: 0; translate: -120px; } }
+@keyframes da-direita { from { opacity: 0; translate: 120px; } }
+@keyframes tremer { 20% { translate: -6px; } 40% { translate: 6px; } 60% { translate: -4px; } 80% { translate: 4px; } }
+/* Sem eventos de ponteiro: nem no meio do pulo dá para clicar. Quem vigia o ponteiro é js/ui/sair.js. */
+.titulo > #sair { pointer-events: none; transition: transform 1.4s cubic-bezier(.35, .1, .3, 1); }
+/* Jogando, o título some da vista, mas continua sendo o cabeçalho para leitores de tela. */
+body:not([data-modo="titulo"]) .titulo > :not(h1) { display: none; }
+body:not([data-modo="titulo"]) .titulo h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; animation: none; }
+
+/* ---------- Carregando ---------- */
+.carregando { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: #0f0f1e; }
+.barra { position: relative; width: min(340px, 78%); height: 48px; padding: 5px; border: 3px solid var(--ciano); }
+.barra i { display: block; height: 100%; background: var(--ciano); transform-origin: 0 0; animation: encher 1.35s steps(14) both; }
+.barra span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 400 .8rem/1 var(--pixel); text-transform: uppercase; text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000; }
+@keyframes encher { from { transform: scaleX(0); } }
+
+/* ---------- HUD ---------- */
+.hud { position: absolute; inset: max(30px, 5cqh) max(40px, 3.6cqw) auto; z-index: 2; display: flex; align-items: center; gap: .75rem; pointer-events: none; }
+.hud > button { pointer-events: auto; white-space: nowrap; }
+body:not([data-modo="jogo"]) :is(.hud, #interagir, #aviso) { display: none; }
+body:has(#janela[open]) #interagir { display: none; }
+#contador { display: flex; align-items: center; gap: .5rem; padding: .7rem; background: #05060fcc; color: #fff; font: 400 .75rem/1 var(--pixel); }
+#contador i { width: 10px; height: 16px; background: #4cc38a; box-shadow: inset 3px 0 0 #a7f0c6, 0 -2px 0 -1px #fff; }
+#interagir { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: 90%; background: var(--amarelo); color: var(--preto); }
+#interagir:hover { background: #ffd97a; }
+#interagir:focus-visible { outline-color: var(--marinho); }
+/* Caixa de fala de jogo antigo */
+#aviso {
+  position: absolute; z-index: 2; top: calc(max(30px, 5cqh) + 4.2rem); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(88%, 40rem); padding: 1.15rem 1.4rem;
+  background: #0a1a6b; border: 4px solid #fff; border-radius: 6px; box-shadow: 0 0 0 4px #05060f, inset 0 0 0 3px #05060f, 0 10px 0 4px #0008;
+  color: #fff; font: 400 clamp(.69rem, 1.9cqw, .85rem)/1.75 var(--pixel); text-align: center; text-wrap: balance; visibility: hidden;
+}
+#aviso.visivel { visibility: visible; animation: saltar .3s steps(4); }
+@keyframes saltar { from { transform: translateX(-50%) scale(.4); } 70% { transform: translateX(-50%) scale(1.06); } }
+.sem-js { position: absolute; inset: auto 0 0; z-index: 4; padding: 1rem; background: var(--preto); color: #fff; }
+.sem-js a { color: var(--gelo); }
+
+/* ---------- TV ligando: risco de luz, chiado e a imagem firma ---------- */
+.chiado { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; visibility: hidden; }
+.chiado.inicial { visibility: visible; background: repeating-linear-gradient(#222 0 1px, #999 1px 3px); animation: sumir .8s 1.3s both; }
+.chiado.breve { visibility: visible; animation: sumir-breve .45s both; }
+@keyframes sumir { to { opacity: 0; visibility: hidden; } }
+@keyframes sumir-breve { 50% { opacity: .9; } to { opacity: 0; visibility: hidden; } }
+.ligando { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; animation: apagar 0s 1.1s both; }
+.ligando::before, .ligando::after { content: ""; position: absolute; left: 0; right: 0; height: 50.5%; background: #000; animation: abrir .3s .5s cubic-bezier(.6, 0, .3, 1) both; }
+.ligando::before { top: 0; transform-origin: 50% 0; }
+.ligando::after { bottom: 0; transform-origin: 50% 100%; }
+.ligando i { position: absolute; z-index: 1; inset: 0; margin: auto; height: 5px; background: #fff; box-shadow: 0 0 22px 7px #9fdcff; animation: risco 1s both; }
+@keyframes abrir { to { transform: scaleY(0); } }
+@keyframes apagar { to { visibility: hidden; } }
+@keyframes risco {
+  0%, 12% { transform: scaleX(0); }
+  20%, 34% { transform: scaleX(.008); }
+  58% { transform: scaleX(1); height: 5px; opacity: 1; }
+  72% { transform: scaleX(1); height: 100%; opacity: .75; }
+  100% { transform: scaleX(1); height: 100%; opacity: 0; }
+}
+
+/* ---------- Controles do portátil (toque) ---------- */
+.controles { display: none; }
+.controles button { border: 0; padding: 0; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.direcional { --lado: 54px; display: grid; grid-template: repeat(3, var(--lado)) / repeat(3, var(--lado)); }
+.direcional button { display: grid; place-items: center; background: #26262b; }
+.direcional .cima { grid-area: 1 / 2; border-radius: 9px 9px 0 0; }
+.direcional .esq { grid-area: 2 / 1; border-radius: 9px 0 0 9px; }
+.direcional .dir { grid-area: 2 / 3; border-radius: 0 9px 9px 0; }
+.direcional .baixo { grid-area: 3 / 2; border-radius: 0 0 9px 9px; box-shadow: 0 5px 0 #0a0a0c; }
+.direcional .esq, .direcional .dir { box-shadow: 0 5px 0 #0a0a0c; }
+.direcional::before { content: ""; grid-area: 2 / 2; background: radial-gradient(#141417 0 34%, #0000 36%), #26262b; }
+.direcional button:active, .direcional .apertado { background: #45454e; }
+.seta { width: 16px; height: 18px; background: #8c8c98; clip-path: polygon(100% 0, 0 50%, 100% 100%); pointer-events: none; }
+.dir .seta { transform: scaleX(-1); }
+.cima .seta { transform: rotate(90deg); }
+.baixo .seta { transform: rotate(-90deg); }
+.acoes-toque { display: flex; gap: 14px; transform: rotate(-14deg); }
+.acoes-toque button { display: grid; justify-items: center; gap: 9px; background: none; }
+.acoes-toque b { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: #26262b; box-shadow: 0 5px 0 #0a0a0c, 0 0 0 5px #503085; color: #b9b9c4; font: 400 1.1rem/1 var(--pixel); }
+.acoes-toque button:active b, .acoes-toque .apertado b { transform: translateY(4px); background: #45454e; box-shadow: 0 1px 0 #0a0a0c, 0 0 0 5px #503085; }
+.acoes-toque span { color: #fff; font: 700 1rem/1 var(--texto); }
+
+/* Notebook: antena e molduras menores, para a tela continuar grande. */
+@media (max-height: 760px) {
+  .tv { padding: 50px 30px 36px; grid-template-columns: minmax(0, 1fr) 158px; }
+  .tv::before { inset: 34px 10px 18px; }
+  .tv::after { background-size: 64px 20px, 64px 20px, auto 40px; }
+  body { background-size: 100% 20px, auto; }
+  .moldura { border-width: 24px; border-radius: 28px; }
+  .tela { margin: 15px; }
+  .hud { inset: 22px 32px auto; }
+  #aviso { top: 80px; }
+  #interagir { bottom: 16px; }
+  .gabinete { gap: .8rem; padding-block: .8rem; }
+  .seletores i { zoom: .84; }
+}
+/* Janela estreita ou bem baixa no computador: o painel da TV vai para baixo da tela. */
+@media (max-width: 900px), (max-height: 470px) {
+  .tv { width: 100%; grid-template: "tela" minmax(0, 1fr) "gabinete" auto / minmax(0, 1fr); gap: 14px; padding: 18px 20px 20px; }
+  .tv::before { inset: 4px; border-radius: 22px; }
+  .tv::after, .seletores, .alto-falante { display: none; }
+  .moldura { border-width: 16px; border-radius: 22px; }
+  .tela { margin: 9px; }
+  .hud { inset: 16px 22px auto; }
+  #aviso { top: 72px; }
+  .gabinete { flex-direction: row; gap: 1.1rem; padding: .35rem .8rem; }
+  .dica { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-right: auto; }
+  .dica kbd { min-width: 0; }
+}
+@media (max-width: 660px) { .dica { display: none; } .gabinete { justify-content: center; } }
+
+/* ---------- Portátil roxo (celular e tablet) ----------
+   A tela é o que importa: moldura fina e controles compactos, para sobrar o máximo para ela. */
+@media (hover: none) and (pointer: coarse), (max-width: 700px) and (min-height: 560px) {
+  body { background: var(--gameboy); }
+  .moldura { display: none; }
+  .tv {
+    width: 100%;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    grid-template: "tela tela" minmax(0, 1fr) "setas acoes" auto "setas chaves" auto / auto minmax(0, 1fr); gap: 0;
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    background: linear-gradient(90deg, #a98bdb 0 2px, #0000 2px calc(100% - 3px), #432673 0), linear-gradient(#7d58bd, var(--gameboy) 18%, #583692);
+  }
+  .tv::before, .tv::after { display: none; }
+  .tela { margin: 0; clip-path: none; border: solid #26262d; border-width: 7px 7px 11px; border-radius: 12px 12px 30px 12px; box-shadow: inset 0 0 0 1px #000, 0 2px 0 #9a7acf, 0 -1px 0 #432673; }
+  .vidro { background: repeating-linear-gradient(#0000 0 2px, #0000001a 2px 4px); }
+  .hud { inset: 8px 8px auto; justify-content: space-between; gap: .4rem; }
+  .hud .botao { padding: .8rem .75rem; font-size: .69rem; }
+  #aviso { top: 62px; max-width: 94%; padding: .9rem .8rem; }
+  #interagir { bottom: 16px; }
+
+  .gabinete, .controles { display: contents; }
+  .dica, .seletores, .alto-falante { display: none; }
+  .ajuste { gap: .3rem; color: #fff; }
+  .ajuste-som, .ajuste-idioma { grid-area: chaves; align-self: end; }
+  .ajuste-som { justify-self: start; margin-left: 14px; }
+  .ajuste-idioma { justify-self: end; margin-right: 4px; }
+  .desenho .icone { width: 18px; height: 18px; }
+  .chave { font-size: 10px; }
+
+  .direcional { --lado: 50px; grid-area: setas; align-self: center; margin: 12px 0 6px 4px; }
+  .acoes-toque { grid-area: acoes; place-self: center end; gap: 16px; margin: 12px 10px 10px 0; transform: none; }
+  .acoes-toque button { gap: 8px; }
+  .acoes-toque b { width: 66px; height: 66px; }
+  .acoes-toque #pulo { margin-top: -6px; }
+}
+@media (max-width: 385px) and (orientation: portrait) {
+  .ajuste-som { margin-left: 4px; }
+  .ajuste-idioma { margin-right: 0; }
+  .chave { font-size: 9px; }
+}
+@media (max-width: 359px) {
+  .chave { font-size: 8px; }
+  .direcional { --lado: 41px; }
+  .acoes-toque b { width: 58px; height: 58px; }
+}
+
+/* Tablet em pé: controles ao alcance dos polegares, nos cantos de baixo. */
+@media (hover: none) and (pointer: coarse) and (min-width: 701px) and (orientation: portrait) {
+  .tv { grid-template: "tela tela tela" minmax(0, 1fr) "setas chaves acoes" auto / auto minmax(0, 1fr) auto; padding: 12px; }
+  .tela { border-width: 12px 12px 18px; border-radius: 18px 18px 54px 18px; }
+  .direcional { --lado: 58px; margin: 16px 0 6px 14px; }
+  .acoes-toque { margin: 16px 18px 6px 0; }
+  .acoes-toque b { width: 84px; height: 84px; font-size: 1.3rem; }
+  .ajuste-som, .ajuste-idioma { align-self: end; margin: 0 0 10px; }
+  .ajuste-som { justify-self: start; margin-left: 9%; }
+  .ajuste-idioma { justify-self: end; margin-right: 9%; }
+  .desenho .icone { width: 24px; height: 24px; }
+  .chave { font-size: 11px; }
+}
+
+/* Deitado (celular ou tablet): tela na altura toda, polegares nas laterais. */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .tv {
+    grid-template: "som tela idioma" auto "setas tela acoes" minmax(0, 1fr) / 124px minmax(0, 1fr) 112px;
+    column-gap: 6px;
+    padding-block: 5px max(5px, env(safe-area-inset-bottom));
+  }
+  .tela { border-width: 5px 6px; border-radius: 10px 10px 24px 10px; }
+  .ajuste-som, .ajuste-idioma { align-self: start; justify-self: center; margin: 6px 0 0; }
+  .ajuste-som { grid-area: som; }
+  .ajuste-idioma { grid-area: idioma; }
+  .direcional { --lado: 41px; place-self: end center; margin: 0 0 14px; }
+  .acoes-toque { place-self: end center; flex-direction: column-reverse; gap: 10px; margin: 0 0 10px; }
+  .acoes-toque b { width: 60px; height: 60px; }
+  .acoes-toque #pulo { margin-top: 0; }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 561px) {
+  .tv { grid-template-columns: 158px minmax(0, 1fr) 128px; padding: 10px; column-gap: 10px; }
+  .tela { border-width: 12px 12px 16px; border-radius: 18px 18px 54px 18px; }
+  .direcional { --lado: 52px; margin-bottom: 14vh; }
+  .chave { font-size: 11px; }
+  .acoes-toque { gap: 18px; margin-bottom: 14vh; }
+  .acoes-toque b { width: 84px; height: 84px; font-size: 1.3rem; }
+}
+
+@container (max-width: 345px) { .hud .botao { padding-inline: .5rem !important; font-size: .6rem !important; } #contador { padding-inline: .5rem; } }
+
+/* Monitores grandes: a interface acompanha o tamanho dos pixels do jogo. */
+@media (min-width: 1900px) and (min-height: 900px) { :root { font-size: 125%; } .tv { grid-template-columns: minmax(0, 1fr) 210px; } .chave { font-size: 12.5px; } }
+@media (min-width: 2500px) and (min-height: 1200px) { :root { font-size: 150%; } .tv { grid-template-columns: minmax(0, 1fr) 250px; } .chave { font-size: 15px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 92" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A borda da folha fica em y = 24: o laço de trás só aparece acima dela. -->
+  <g stroke="#3d434e" stroke-width="5">
+    <path d="M4 24V17a12 12 0 0 1 24 0V74a8 8 0 0 1-16 0V34"/>
+  </g>
+  <g stroke="#b9c0cc" stroke-width="2.6">
+    <path d="M4 24V17a12 12 0 0 1 24 0V74a8 8 0 0 1-16 0V34"/>
+  </g>
+  <path d="M6.6 14a10 10 0 0 1 9-7" stroke="#fff" stroke-width="1.2"/>
+  <path d="M27.4 26V66" stroke="#fff" stroke-width="1"/>
+</svg>

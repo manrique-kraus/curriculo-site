@@ -321,7 +321,7 @@ body:has(#janela[open]) #interagir { display: none; }
   .tv {
     width: 100%;
     touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-    grid-template: "tela tela" minmax(0, 1fr) "setas acoes" auto "setas chaves" auto / auto minmax(0, 1fr); gap: 0;
+    grid-template: "tela tela tela" minmax(0, 1fr) "setas acoes acoes" auto "setas som idioma" auto / auto minmax(0, 1fr) auto; gap: 0;
     padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     background: linear-gradient(90deg, #a98bdb 0 2px, #0000 2px calc(100% - 3px), #432673 0), linear-gradient(#7d58bd, var(--gameboy) 18%, #583692);
   }
@@ -336,9 +336,10 @@ body:has(#janela[open]) #interagir { display: none; }
   .gabinete, .controles { display: contents; }
   .dica, .seletores, .alto-falante { display: none; }
   .ajuste { gap: .3rem; color: #fff; }
-  .ajuste-som, .ajuste-idioma { grid-area: chaves; align-self: end; }
-  .ajuste-som { justify-self: start; margin-left: 14px; }
-  .ajuste-idioma { justify-self: end; margin-right: 4px; }
+  /* Som e idioma juntos, um ao lado do outro */
+  .ajuste-som, .ajuste-idioma { align-self: end; justify-self: end; }
+  .ajuste-som { grid-area: som; }
+  .ajuste-idioma { grid-area: idioma; margin: 0 8px 0 14px; }
   .desenho .icone { width: 18px; height: 18px; }
   .chave { font-size: 10px; }
 
@@ -346,11 +347,9 @@ body:has(#janela[open]) #interagir { display: none; }
   .acoes-toque { grid-area: acoes; place-self: center end; gap: 16px; margin: 12px 10px 10px 0; transform: none; }
   .acoes-toque button { gap: 8px; }
   .acoes-toque b { width: 66px; height: 66px; }
-  .acoes-toque #pulo { margin-top: -6px; }
 }
 @media (max-width: 385px) and (orientation: portrait) {
-  .ajuste-som { margin-left: 4px; }
-  .ajuste-idioma { margin-right: 0; }
+  .ajuste-idioma { margin: 0 2px 0 8px; }
   .chave { font-size: 9px; }
 }
 @media (max-width: 359px) {
@@ -361,14 +360,14 @@ body:has(#janela[open]) #interagir { display: none; }
 
 /* Tablet em pé: controles ao alcance dos polegares, nos cantos de baixo. */
 @media (hover: none) and (pointer: coarse) and (min-width: 701px) and (orientation: portrait) {
-  .tv { grid-template: "tela tela tela" minmax(0, 1fr) "setas chaves acoes" auto / auto minmax(0, 1fr) auto; padding: 12px; }
+  .tv { grid-template: "tela tela tela tela" minmax(0, 1fr) "setas som idioma acoes" auto / auto minmax(0, 1fr) minmax(0, 1fr) auto; padding: 12px; }
   .tela { border-width: 12px 12px 18px; border-radius: 18px 18px 54px 18px; }
   .direcional { --lado: 58px; margin: 16px 0 6px 14px; }
   .acoes-toque { margin: 16px 18px 6px 0; }
   .acoes-toque b { width: 84px; height: 84px; font-size: 1.3rem; }
   .ajuste-som, .ajuste-idioma { align-self: end; margin: 0 0 10px; }
-  .ajuste-som { justify-self: start; margin-left: 9%; }
-  .ajuste-idioma { justify-self: end; margin-right: 9%; }
+  .ajuste-som { justify-self: end; margin-right: 10px; }
+  .ajuste-idioma { justify-self: start; margin-left: 10px; }
   .desenho .icone { width: 24px; height: 24px; }
   .chave { font-size: 11px; }
 }
@@ -387,7 +386,6 @@ body:has(#janela[open]) #interagir { display: none; }
   .direcional { --lado: 41px; place-self: end center; margin: 0 0 14px; }
   .acoes-toque { place-self: end center; flex-direction: column-reverse; gap: 10px; margin: 0 0 10px; }
   .acoes-toque b { width: 60px; height: 60px; }
-  .acoes-toque #pulo { margin-top: 0; }
 }
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 561px) {
   .tv { grid-template-columns: 158px minmax(0, 1fr) 128px; padding: 10px; column-gap: 10px; }
